@@ -33,7 +33,8 @@ case "${CANN_VERSION}" in
         TORCH_VERSION="2.13.0"
         TORCHVISION_VERSION="0.28.0"
         TORCHAUDIO_VERSION="2.11.0"
-        TORCH_NPU_URL="https://gitcode.com/Ascend/pytorch/releases/download/v26.2.0-pytorch2.13.0/torch_npu-2.13.0-cp312-cp312-manylinux_2_28_${ARCHITECT}.whl"
+        # Overridable because gitcode.com rejects some CI networks with HTTP 418.
+        TORCH_NPU_URL="${TORCH_NPU_URL:-https://gitcode.com/Ascend/pytorch/releases/download/v26.2.0-pytorch2.13.0/torch_npu-2.13.0-cp312-cp312-manylinux_2_28_${ARCHITECT}.whl}"
         ;;
     "9.3.0")
         TORCH_VERSION="2.15.0"

@@ -64,6 +64,11 @@ jobs:
       ARCH_VERSION: ${{ matrix.device == '950' && '3510' || '2201' }}
       EXPECTED_HOST: ${{ matrix.host }}
       PUBLISH_UNITS: ${{ matrix.units }}
+      # gitcode.com answers HTTP 418 to GitHub-hosted runners; the same
+      # torch_npu 2.13.0 wheel is published on PyPI. Other CANN versions keep
+      # the script default (an empty value falls back to it).
+      TORCH_NPU_URL: ${{ matrix.cann == '9.2.0' && 'torch-npu==2.13.0' || '' }}
+      PIP_INDEX_URL: https://pypi.org/simple
     steps:
       - uses: actions/checkout@v6
         with:
